@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psikoloji (80) & Sosyoloji (40) - Final Sınavı İnteraktif Test (120 Soru)</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-soc: #a78bfa;
+            --green: #16a34a;
+            --green-bg: rgba(22, 163, 74, 0.22);
+            --red: #dc2626;
+            --red-bg: rgba(220, 38, 38, 0.22);
+            --border: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 16px;
+            padding-bottom: 70px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        header h1 {
+            font-size: 1.35rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        header p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stat-group {
+            display: flex;
+            gap: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .stat-correct { color: #4ade80; }
+        .stat-wrong { color: #f87171; }
+        .stat-total { color: var(--accent); }
+        .btn-reset {
+            background: #334155;
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-reset:hover { background: #475569; }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .filter-btn {
+            background: var(--card);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 8px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+        }
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .badge-psi {
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent);
+        }
+        .badge-soc {
+            background: rgba(167, 139, 250, 0.18);
+            color: var(--accent-soc);
+        }
+        .q-text {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .option-btn {
+            text-align: left;
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: #172554;
+        }
+        .option-btn:disabled { cursor: default; }
+        .opt-letter {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 22px;
+        }
+        .option-btn.correct {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: #4ade80;
+            font-weight: 600;
+        }
+        .option-btn.correct .opt-letter { color: #4ade80; }
+        .option-btn.wrong {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: #f87171;
+        }
+        .option-btn.wrong .opt-letter { color: #f87171; }
+        .expl-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            border-left: 3px solid var(--accent);
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Psikolojiye Giriş (80) &amp; Sosyoloji (40) Final Testi</h1>
+        <p>Yüklenen tüm PDF'lerden derlenmiş, karışık şıklı (A–E), açıklamalı 120 soruluk interaktif sınav</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-group">
+            <span class="stat-correct">Doğru: <span id="correctCount">0</span></span>
+            <span class="stat-wrong">Yanlış: <span id="wrongCount">0</span></span>
+            <span class="stat-total">Çözülen: <span id="answeredCount">0</span> / <span id="totalCount">120</span></span>
+        </div>
+        <button class="btn-reset" onclick="resetQuiz()">Sıfırla</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterQuestions('ALL', this)">Tümü (120)</button>
+        <button class="filter-btn" onclick="filterQuestions('Psikoloji', this)">Psikoloji (80)</button>
+        <button class="filter-btn" onclick="filterQuestions('Sosyoloji', this)">Sosyoloji (40)</button>
+    </div>
+
+    <div id="quizContainer"></div>
+</div>
+
+<script>
+const questions = [{"id": 1, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "John Locke'un insan zihnini doğuştan boş bir levhaya benzeten ve çevresel deneyimlerin belirleyiciliğini vurgulayan kavramı aşağıdakilerden hangisidir?", "opts": ["İçebakış", "Transdüksiyon", "Nöroplastisite", "Homeostazis", "Tabula Rasa"], "ans": 4, "expl": "John Locke'un 'Tabula Rasa' (Boş Levha) görüşü, bilginin doğuştan değil deneyim ve çevreyle kazanıldığını savunur."}, {"id": 2, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "1879 yılında Leipzig'de ilk psikoloji laboratuvarını kurarak psikolojinin bilimsel kuruluşunu gerçekleştiren ve yapısalcılık ekolünün öncüsü olan isim kimdir?", "opts": ["Wilhelm Wundt", "Hermann Ebbinghaus", "Sigmund Freud", "John B. Watson", "William James"], "ans": 0, "expl": "Wilhelm Wundt 1879'da Leipzig'de ilk laboratuvarı kurarak psikolojiyi bağımsız bir bilim dalı haline getirmiştir."}, {"id": 3, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Psikoloji alanında doktora derecesi alan ilk kadın bilim insanı aşağıdakilerden hangisidir?", "opts": ["Mary Whiton Calkins", "Eleanor Rosch", "Margaret Floy Washburn", "Anna Freud", "Melanie Klein"], "ans": 2, "expl": "Mary Whiton Calkins APA'nın ilk kadın başkanıdır; Margaret Floy Washburn (1908) ise psikolojide doktora alan ilk kadındır."}, {"id": 4, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Klinik psikolog ve psikiyatrist arasındaki temel fark aşağıdakilerden hangisinde doğru verilmiştir?", "opts": ["Her iki meslek grubu da tıp fakültesi mezunudur.", "Klinik psikologlar ilaç yazabilir, psikiyatristler yalnızca terapi yapar.", "Psikiyatristler sadece temel araştırma yapar, hasta görmez.", "Psikiyatristler tıp doktorudur ve ilaç yazabilir; klinik psikologlar psikoterapi yapar, ilaç yazamaz.", "Klinik psikologlar sadece hayvan deneyleri yürütür."], "ans": 3, "expl": "Klinik psikologlar psikoloji bölümü mezunudur ve ilaç yazamaz; psikiyatristler ise tıp doktorudur ve reçete yazma yetkisine sahiptir."}, {"id": 5, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Zihnin ne olduğundan çok ne yaptığına (işlevine) odaklanan ve Darwin'in evrim teorisinden etkilenen yaklaşım hangisidir?", "opts": ["Gestalt", "Yapısalcılık", "Davranışçılık", "Psikoanalitik", "İşlevselcilik"], "ans": 4, "expl": "William James öncülüğündeki İşlevselcilik, bilincin çevreye uyum sağlama işlevini inceler."}, {"id": 6, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Psikolojide değişkenler arasında doğrudan neden-sonuç (nedensellik) ilişkisi kurabilen TEK araştırma yöntemi aşağıdakilerden hangisidir?", "opts": ["Deneysel yöntem", "Anket yöntemi", "Doğal gözlem", "Korelasyonel yöntem", "Vaka çalışması"], "ans": 0, "expl": "Korelasyon sadece ilişkinin yönünü ve gücünü gösterir; nedensellik yalnızca bağımsız değişkenin manipüle edildiği deneysel yöntemle kurulur."}, {"id": 7, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Aşağıdaki korelasyon katsayılarından hangisi iki değişken arasındaki EN GÜÇLÜ ilişkiyi gösterir?", "opts": ["r = -0.55", "r = -0.85", "r = +0.72", "r = +0.10", "r = +0.40"], "ans": 1, "expl": "Korelasyonun gücü işaretinden bağımsız olarak mutlak değerinin 1.00'e yakınlığı ile ölçülür (|-0.85| = 0.85 en büyüktür)."}, {"id": 8, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Nöron içinde ve nöronlar arasında gerçekleşen bilgi iletiminin doğası sırasıyla nasıldır?", "opts": ["Elektriksel – Elektriksel", "Kimyasal – Elektriksel", "Mekanik – Kimyasal", "Elektriksel – Kimyasal", "Kimyasal – Kimyasal"], "ans": 3, "expl": "İletim tek bir nöron boyunca (akson üzerinde) elektriksel, sinaps aralığında ise nörotransmiterlerle kimyasaldır."}, {"id": 9, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Merkezi sinir sisteminde (MSS) miyelin kılıf üreten ve otoimmün hasarı Multiple Skleroz (MS) hastalığına yol açan glia hücresi hangisidir?", "opts": ["Dendrit", "Schwann hücresi", "Oligodendrosit", "Mikroglia", "Astrosit"], "ans": 2, "expl": "Oligodendrositler MSS'de miyelin üretir; Schwann hücreleri ise Çevresel Sinir Sisteminde (ÇSS) miyelin üretir."}, {"id": 10, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Bir nöronun aksiyon potansiyeli başlatabilmesi için ulaşması gereken eşik değer (threshold) yaklaşık kaç mV'tur?", "opts": ["0 mV", "-80 mV", "-70 mV", "+40 mV", "-55 mV"], "ans": 4, "expl": "Dinlenme potansiyeli -70 mV, eşik değer -55 mV, depolarizasyon zirvesi +40 mV ve hiperpolarizasyon yaklaşık -80 mV'tur."}, {"id": 11, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Bir uyaranın şiddeti arttıkça nöronun aksiyon potansiyeli genliği (+40 mV) değişmez, yalnızca ateşleme sıklığı (frekansı) artar. Bu durum hangi ilkeyle açıklanır?", "opts": ["Weber Yasası", "Refrakter Dönem", "Uzamsal Sumasyon", "Hep ya da Hiç İlkesi", "Sıçramalı İletim"], "ans": 3, "expl": "Eşik aşıldığında nöron tam güçle (+40 mV) ateşlenir; şiddet farkı ateşleme frekansı ile kodlanır."}, {"id": 12, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Eksikliği Alzheimer hastalığıyla ilişkili olan; botoksun salınımını, kürarın ise reseptörünü bloke ederek felce yol açtığı nörotransmiter hangisidir?", "opts": ["Endorfin", "Dopamin (DA)", "Serotonin (5-HT)", "GABA", "Asetilkolin (ACh)"], "ans": 4, "expl": "Asetilkolin kas kasılması, dikkat ve bellekte görevlidir; Alzheimer'da eksikliği görülür."}, {"id": 13, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Fazlalığı şizofreni, eksikliği ise Parkinson hastalığı ile ilişkilendirilen ödül ve motor kontrol nörotransmiteri aşağıdakilerden hangisidir?", "opts": ["Dopamin", "Asetilkolin", "Norepinefrin", "Glutamat", "Serotonin"], "ans": 0, "expl": "Dopamin ödül/haz yolu ve motor kontrolde kilit rol oynar."}, {"id": 14, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Sempatik sinir sistemi ('Savaş veya Kaç') devreye girdiğinde aşağıdakilerden hangisi gerçekleşir?", "opts": ["Kalp atışı yavaşlar ve tükürük artar.", "Sindirim hızlanır ve adrenalin azalır.", "Göz bebekleri küçülür ve bronşlar daralır.", "Göz bebekleri büyür ve sindirim yavaşlar.", "Kan basıncı düşer ve kaslar gevşer."], "ans": 3, "expl": "Sempatik sistem acil durumlarda kalbi hızlandırır, göz bebeklerini büyütür, bronşları genişletir ve sindirimi yavaşlatır."}, {"id": 15, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "KOKU duyusu hariç tüm duyuları toplayıp serebral kortekse dağıtan 'duyusal röle istasyonu' aşağıdakilerden hangisidir?", "opts": ["Pons", "Hipokampus", "Amigdala", "Talamus", "Hipotalamus"], "ans": 3, "expl": "Koku duyusu talamusa uğramadan doğrudan limbik sisteme gider; diğer tüm duyular talamustan geçer."}, {"id": 16, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Korku şartlanması ve tehdit algısından sorumlu olan, hasarında Klüver-Bucy Sendromu (korkusuzluk) görülen limbik sistem yapısı hangisidir?", "opts": ["Beyincik", "Amigdala", "Hipokampus", "Medulla", "Retiküler Formasyon"], "ans": 1, "expl": "Amigdala korku ve tehdit algısının merkezidir."}, {"id": 17, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Kişinin söylenenleri anladığı ancak konuşmasının kesik ve çabalı olduğu afazi türü ile ilgili beyin alanı hangisidir?", "opts": ["Prosopagnozi – Oksipital Lob", "Wernicke Afazisi – Sol Frontal Lob", "Broca Afazisi – Sol Frontal Lob", "Wernicke Afazisi – Sol Temporal Lob", "Broca Afazisi – Parietal Lob"], "ans": 2, "expl": "Broca alanı sol frontal lobdadır ve konuşma üretiminden sorumludur; hasarında hasta anlar ama akıcı konuşamaz."}, {"id": 18, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Ayrık beyin (split-brain) hastalarında sol görsel alana gösterilen bir nesne için aşağıdakilerden hangisi doğrudur?", "opts": ["Nesne sağ hemisfere gider; hasta adını söyleyemez ama sol eliyle seçebilir.", "Nesne sol hemisfere gider; hasta adını hemen söyler.", "Hasta nesneyi yalnızca sağ eliyle çizebilir.", "Hasta nesneyi hem sağ hem sol eliyle seçer ve adını söyler.", "Nesne oksipital lobda işlenmediği için hasta hiçbir tepki veremez."], "ans": 0, "expl": "Sol görsel alan sağ beyne (dil merkezi olmayan) gider; bu nedenle hasta konuşarak isimlendiremez ama sağ beynin kontrol ettiği sol eliyle seçebilir."}, {"id": 19, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Bir uyaranın fark edilebilecek en küçük şiddet değişiminin sabit bir miktar değil, başlangıç uyaranına oranlı sabit bir katsayı olduğunu belirten yasa hangisidir?", "opts": ["Weber Yasası (ΔI/I = k)", "Üç Hal Yasası", "Yerkes-Dodson Yasası", "Hep ya da Hiç İlkesi", "Etki Yasası"], "ans": 0, "expl": "Fark eşiği (JND), başlangıçtaki uyaran şiddetiyle orantılıdır."}, {"id": 20, "cat": "Psikoloji - Vize", "group": "Psikoloji", "q": "Retinanın en keskin görüş sağlayan ve yalnızca koni hücrelerinin bulunduğu bölgesi hangisidir?", "opts": ["Pupil", "Fovea (Sarı Nokta)", "Optik Kiyazma", "Kornea", "Kör Nokta"], "ans": 1, "expl": "Foveada sadece koniler bulunur; bu nedenle gün ışığında en keskin ve renkli görüş burada gerçekleşir."}, {"id": 21, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "İlk psikologlar bilinci içebakışla incelerken, Watson gibi davranışçılar rüya, hipnoz ve meditasyon gibi olguları neden inceleme dışı bırakmıştır?", "opts": ["Freud'un bu konuları tamamen çözdüğünü düşündükleri için.", "Bu konuların yalnızca felsefenin değil, fiziğin alanı olduğuna inandıkları için.", "O dönemde EEG ve PET cihazlarının çok pahalı olduğu için.", "Bu olguların insan beyninde hiçbir karşılığı olmadığı için.", "Kişiye özgü öznel yaşantılar yerine herkese açık, gözlenebilir ve ölçülebilir tepkileri esas aldıkları için."], "ans": 4, "expl": "Davranışçılar içebakışı reddedip yalnızca gözlenebilir sözel/fiziksel tepkilere odaklanmıştır."}, {"id": 22, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Araştırmalara göre insanların düş kurma türüne göre ayrıldığı 4 kategori arasında aşağıdakilerden hangisi YER ALMAZ?", "opts": ["Başarı yönelimli kişiler", "Bilinçsiz kaçış düş kurucuları", "Yüksek kaygılı kişiler", "Mutlu düş kurucular", "Nesnel düş kurucular"], "ans": 1, "expl": "4 kategori: Yüksek kaygılı, başarı yönelimli, mutlu düş kurucular ve nesnel düş kuruculardır."}, {"id": 23, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Şu anda farkında olmadığımız ancak dikkatimizi yönelttiğimizde bilince kolayca çağırabildiğimiz (örneğin bir kelimenin anlamı) anılara ne ad verilir?", "opts": ["Bilinç öncesi anılar", "Kısa süreli izler", "Bilinçdışı bastırmalar", "Otomatik refleksler", "Dissosiyatif anılar"], "ans": 0, "expl": "Gerektiğinde bilince ulaşabilen anılar 'bilinç öncesi anılar' olarak adlandırılır."}, {"id": 24, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Bir kişinin davranış denetiminde birbirini izleyen, her biri kendine özgü anılara sahip birden çok kişiliğe sahip olması ve bunun genellikle çocukluk travmalarına bağlanması hangi bozukluktur?", "opts": ["Uyku Terörü", "Prosopagnozi", "Narkolepsi", "Dissosiyatif Kimlik Bozukluğu", "Şizofreni"], "ans": 3, "expl": "Dissosiyatif kimlik (çok yönlü kişilik) bozukluğunda stres/travma sonucu bilincin parçalanması görülür."}, {"id": 25, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Uykuya geçişteki alacakaranlık döneminde (Evre 1), gözler kapalı ve dinlenme halindeyken EEG'de görülen 8-12 Hz'lik düzenli dalgalar hangileridir?", "opts": ["Gama dalgaları", "Dikensi dalgalar (uyku iğcikleri)", "Delta dalgaları", "Alfa dalgaları", "Teta dalgaları"], "ans": 3, "expl": "Evre 1'de ve gevşemiş uyanıklıkta 8-12 Hz alfa dalgaları görülür."}, {"id": 26, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Yaşla birlikte azalan ve uykusuz kalındığında İLK olarak telafi edilen en derin uyku evresi (Evre 4) hangi beyin dalgalarıyla karakterizedir?", "opts": ["Delta dalgaları", "Beta dalgaları", "Hızlı göz hareketi dalgaları", "Alfa dalgaları", "Dikensi dalgalar"], "ans": 0, "expl": "Evre 4'te çok yavaş olan delta dalgaları baskındır; uykusuzluk sonrası ilk telafi edilen derin uykudur."}, {"id": 27, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "REM uykusu ile ilgili aşağıdakilerden hangisi DOĞRUDUR?", "opts": ["Yetişkinlerde 8 saatlik uykuda yalnızca 1 kez REM dönemi yaşanır.", "Rüyaların sadece %25'i bu evrede görülür.", "Kaslar tamamen aktiftir ve yürüme eylemleri bu evrede gerçekleşir.", "Kalp atımı ve kan basıncı gün içindeki en düşük seviyededir.", "Felce uğramış bir beden (göz, kalp, diyafram ve düz kaslar hariç) ve oldukça uyanık bir beyinle karakterizedir."], "ans": 4, "expl": "REM uykusunda iskelet kasları inhibe olur (felç), ancak beyin uyanıkmış gibi aktiftir; 8 saatlik uykuda 4-5 kez görülür."}, {"id": 28, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Kişinin yazı yazarken, konuşurken veya araba kullanırken aniden karşı konulamaz bir şekilde 15-30 dakikalığına doğrudan REM uykusuna geçmesi hangi uyku bozukluğudur?", "opts": ["Uyku Terörü", "Uyurgezerlik", "Uyku Apnesi", "İnsomniya", "Narkolepsi"], "ans": 4, "expl": "Narkolepsi, gün içinde ani ve tekrarlayan REM uyku ataklarıyla giden genetik temelli bir bozukluktur."}, {"id": 29, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "NREM uykusunun 3. veya 4. evresinde ortaya çıkan, çocuğun çığlıklarla uyanıp sabah hiçbir şey hatırlamadığı korku nöbeti hangisidir?", "opts": ["İnsomniya", "Narkolepsi", "Uyku Terörü (Night Terrors)", "Apne", "Kabus"], "ans": 2, "expl": "Uyku terörü kabustan farklıdır; Evre 3-4'te görülür ve sabah hatırlanmaz."}, {"id": 30, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Rüyaların beyin sapından gelen rastgele sinir hücresi ateşlenmelerinin beyin tarafından anlamlandırılma çabası olduğunu öne süren kuramcılar kimlerdir?", "opts": ["Sigmund Freud", "Evans", "Crick ve Mitchison", "Winson", "Hobson ve McCarley"], "ans": 4, "expl": "Hobson ve McCarley (1977) rüyaları rastgele nöronal patlamaların anlamlandırılması olarak açıklar."}, {"id": 31, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Aşırı bilgi yüküyle yüklenen nöral ağların temizlenmesi için rüyaların UNUTULMASININ daha yararlı olduğunu savunan kuramcılar kimlerdir?", "opts": ["Jung", "Freud", "Crick ve Mitchison", "Hobson ve McCarley", "Winson"], "ans": 2, "expl": "Crick ve Mitchison'a göre rüyalar şebekenin günlük temizliğidir ve unutulmaları faydalıdır."}, {"id": 32, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "REM uykusundan yoksun bırakılan bireylerde ilk uyku fırsatında REM süresinin ikiye katlanmasına ne ad verilir? Bu durum hangi grupta çok azdır ya da yoktur?", "opts": ["İnsomniya – Sporcularda", "Uyku Apnesi – Çocuklarda", "REM Felci – Yaşlılarda", "REM Telafisi – Şizofrenlerde", "Delta Telafisi – Bebeklerde"], "ans": 3, "expl": "REM telafisi şizofrenlerde çok azdır ya da hiç görülmez."}, {"id": 33, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Dini biçiminden koparılmış olup yeni başlayan kişiye bir 'mantra' (özel bir ses) verilerek derin gevşeme sağlanan meditasyon biçimi hangisidir?", "opts": ["Ganzfeld prosedürü", "Zen soluk düzenleme", "Transandantal Meditasyon (TM)", "Açılma meditasyonu", "Sufi dansı"], "ans": 2, "expl": "TM'de dini öğelerden arındırılmış biçimde bir mantra tekrarı kullanılır."}, {"id": 34, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Andrew Newberg'in SPECT beyin görüntüleme çalışmalarına göre meditasyon/dua sırasında hangi lobdaki aktivite AZALMASI zaman ve mekansızlık hissiyle ilişkilidir?", "opts": ["Frontal korteks", "Parietal lob", "Oksipital lob", "Temporal lob", "Medulla"], "ans": 1, "expl": "Meditasyon sırasında frontal kortekste artış, parietal lobun bazı alanlarında azalma (zaman-mekansızlık hissi) görülür."}, {"id": 35, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Hipnozu 18. yüzyılda ilk kez uygulayan Viyanalı doktor kimdir?", "opts": ["Ernst Hilgard", "Anton Mesmer", "Wilhelm Wundt", "Sigmund Freud", "William James"], "ans": 1, "expl": "Anton Mesmer hipnozun öncüsüdür; ilk dönemlerde 'Mesmerizm' olarak adlandırılmıştır."}, {"id": 36, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Hipnozda ağrı denetimi için oldukça yararlı olan, var olan bir uyarıcının algılanmaması durumu aşağıdakilerden hangisidir?", "opts": ["Hipnoz sonrası amnezi", "Pozitif halüsinasyon", "Negatif halüsinasyon", "Paradoksal telkin", "Psikokinesis"], "ans": 2, "expl": "Pozitif halüsinasyon olmayanı algılamak, negatif halüsinasyon ise var olanı (örn. ağrı) algılamamaktır."}, {"id": 37, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Bilinen bir fiziksel gücün müdahalesi olmaksızın fiziksel olaylar üzerinde zihinsel etki yaratma iddiası parapsikolojide ne olarak adlandırılır?", "opts": ["Psikokinesis", "Gözle görülmeyeni görme", "Önceden bilme", "Ganzfeld", "Telepati"], "ans": 0, "expl": "Düşünceyle nesneleri etkileme iddiası psikokinesis'tir."}, {"id": 38, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Alkolün kişiyi çevresindeki ipuçlarına daha az duyarlı hale getirip olayların sonuçlarını değerlendirememesine yol açması hangi kavramla ifade edilir?", "opts": ["Yoksunluk", "Alkol Miyopisi", "Tolerans", "Amfetamin Psikozu", "REM Telafisi"], "ans": 1, "expl": "Alkol miyopisi, şok alma ve para kazanma deneyiyle gösterildiği üzere kişinin sonuçları değerlendirememesidir."}, {"id": 39, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Uyku evrelerini değiştirmeyen ve REM telafisine neden olmayan TEK stimülan (uyarıcı) madde aşağıdakilerden hangisidir?", "opts": ["Amfetamin", "Kafein", "Kokain", "Nikotin", "Alkol"], "ans": 1, "expl": "Kafein uykuya dalma süresini uzatır ama uyku evrelerini değiştirmeyen ve REM telafisi yaratmayan tek stimülandır."}, {"id": 40, "cat": "Psikoloji - Bilinç", "group": "Psikoloji", "q": "Eroin bağımlılığı tedavisinde kullanılan, afyon reseptörlerini bloke ederek etki gösteren antagonist madde hangisidir?", "opts": ["Metadon", "Amytal", "LSD", "Seconal", "Naltrekson"], "ans": 4, "expl": "Metadon agonisttir (kendisi de bağımlılık yapar), Naltrekson ise reseptörleri bloke eden antagonisttir."}, {"id": 41, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Aşağıdakilerden hangisi psikolojik anlamda bir 'öğrenme' olarak kabul edilmez?", "opts": ["Yeni bir saatin tiktak sesine alışmak", "Farenin pedala basarak yiyecek almayı öğrenmesi", "Yorgunluk veya madde kullanımına bağlı davranış değişiklikleri", "Gözlem yoluyla araba kullanmayı öğrenmek", "Pavlov'un köpeklerinin zile salya salgılaması"], "ans": 2, "expl": "Olgunlaşma, yorgunluk, motivasyon, evrim ve madde kullanımından kaynaklanan değişimler öğrenme değildir."}, {"id": 42, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Pavlov'un klasik koşullama deneyinde, başlangıçta nötr olan ancak yiyecekle eşleştirildikten sonra tek başına salya tepkisi oluşturan zil sesi nedir?", "opts": ["Koşullu Uyarıcı (CS)", "Koşulsuz Tepki (UR)", "Koşulsuz Uyarıcı (US)", "Koşullu Tepki (CR)", "Ayırt Edici Uyarıcı"], "ans": 0, "expl": "Zil başlangıçta nötrdür; eşleştirme sonrası Koşullu Uyarıcı (CS) haline gelir."}, {"id": 43, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Sönmüş (extinguished) bir koşullu tepkinin, bir dinlenme döneminin ardından tekrar kendiliğinden ortaya çıkmasına ne ad verilir?", "opts": ["Alışma", "Genelleme", "Kendiliğinden geri gelme", "Ayırt etme", "Sistematik duyarsızlaştırma"], "ans": 2, "expl": "Dinlenme sonrası söndürülmüş tepkinin tekrar belirmesi kendiliğinden geri gelmedir."}, {"id": 44, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Bir organizmanın sadece ışık yandığında pedala basarsa yiyecek verileceğini öğrenmesi durumunda 'ışık' ne tür bir uyarıcıdır?", "opts": ["Olumsuz pekiştireç", "Birincil pekiştireç", "Ayırt edici uyarıcı", "Koşulsuz uyarıcı", "İkincil pekiştireç"], "ans": 2, "expl": "Pekiştirmenin ya da cezanın geleceğini sinyalleyen uyarıcı ayırt edici uyarıcıdır."}, {"id": 45, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Maymunun makineden muz almak için kullandığı fişler ve günlük hayattaki para hangi pekiştireç türüne örnektir?", "opts": ["Ayırt edici uyarıcı", "İkincil pekiştireç", "Birincil pekiştireç", "Olumsuz pekiştireç", "1. tip ceza"], "ans": 1, "expl": "İlk başta pekiştirici değeri olmayıp birincil pekiştireçle ilişkilendirilerek değer kazananlar ikincil pekiştireçtir."}, {"id": 46, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Baş ağrısı varken aspirin içerek ağrıdan kurtulma davranışı (itici bir uyarıcının ortamdan çıkarılmasıyla davranışın artması) nedir?", "opts": ["Olumlu pekiştirme", "1. Tip Ceza", "Sönme", "2. Tip Ceza", "Olumsuz pekiştirme"], "ans": 4, "expl": "Hoş olmayan bir uyarıcıyı ortadan kaldırarak davranış sıklığını artırmak olumsuz pekiştirmedir; ceza değildir."}, {"id": 47, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Davranıştan sonra ortama hoş olmayan bir uyarıcı eklenerek (+U) davranışın AZALTILMASI aşağıdakilerden hangisidir?", "opts": ["Kaçınma", "Olumlu pekiştirme", "Olumsuz pekiştirme", "Ceza (1. Tip)", "Ceza (2. Tip)"], "ans": 3, "expl": "Uyarıcı katılıp davranış azalıyorsa 1. tip ceza; uyarıcı eksilip davranış azalıyorsa 2. tip cezadır."}, {"id": 48, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Organizmanın elektrik şoku gibi itici bir uyarıcıyla HENÜZ karşılaşmadan, uyarıcı sinyali (ışık) gelir gelmez pedala basıp kurtulması nedir?", "opts": ["Sönme", "Kaçınma", "Genelleme", "Kaçma", "Alışma"], "ans": 1, "expl": "Şok varken kurtulmak 'kaçma', şok gelmeden sinyali görüp engellemek 'kaçınma'dır."}, {"id": 49, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Doğada en sık görülen ve pekiştirmenin elde edilmesi için her seferinde farklı sayıda tepkinin gerektiği (örn. basket atışı) tarife hangisidir?", "opts": ["Değişken aralıklı pekiştirme", "Değişken oranlı pekiştirme", "Sabit aralıklı pekiştirme", "Sürekli pekiştirme", "Sabit oranlı pekiştirme"], "ans": 1, "expl": "Tepki sayısı değişkendir ve doğadaki en yaygın tarife değişken oranlı pekiştirmedir."}, {"id": 50, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Kekin fırında tam 45 dakika bekletilmesi ya da maaşın her ayın 15'inde alınması hangi pekiştirme tarifesine örnektir?", "opts": ["Sabit zamanlı (aralıklı) pekiştirme", "Değişken oranlı pekiştirme", "Değişken zamanlı pekiştirme", "Birincil pekiştirme", "Sabit oranlı pekiştirme"], "ans": 0, "expl": "Tepki sayısından bağımsız olarak belirli bir sürenin geçmesi esastır."}, {"id": 51, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "İstenmeyen korku davranışlarını (fobileri) en az korkutucudan en korkutucuya doğru gevşeme eşliğinde imgeleyerek ortadan kaldıran teknik hangisidir?", "opts": ["Ceza yöntemi", "İçgörü öğrenmesi", "Sistematik duyarsızlaştırma", "Geriye ket vurma", "Yer öğrenmesi"], "ans": 2, "expl": "Klasik koşullamadan yararlanarak korku ve gevşemeyi bir arada sunma tekniğidir."}, {"id": 52, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Şempanzelerin (Sultan ve Grande) muzu almak için sopaları birleştirmesi veya kutuları üst üste koyması hangi öğrenme türüne örnektir?", "opts": ["Sosyal öğrenme (Bandura)", "Kavrama yoluyla / İçgörü öğrenmesi (Köhler)", "Etki yasası (Thorndike)", "Klasik koşullama (Pavlov)", "Edimsel koşullama (Skinner)"], "ans": 1, "expl": "Wolfgang Köhler'in deneylerinde problemin çözümünün bir anda kavranması içgörü öğrenmesidir."}, {"id": 53, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Labirentteki sıçanların öncelikle labirentin zihinsel haritasını çıkararak öğrenmesini ('Yer Öğrenmesi') öne süren bilim insanı kimdir?", "opts": ["Edward Tolman", "Noam Chomsky", "B. F. Skinner", "John Watson", "Ivan Pavlov"], "ans": 0, "expl": "Tolman bilişsel öğrenmeyi ve zihinsel harita (yer öğrenmesi) kavramını ortaya atmıştır."}, {"id": 54, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Albert Bandura'ya göre gözleyerek (sosyal) öğrenmede yer alan 4 temel süreç hangi seçenekte doğru sıralanmıştır?", "opts": ["Güdülenme – Sönme – İmgeleme – Tanıma", "Kodlama – Depolama – Geri çağırma – Sönme", "Dikkat etme – Akılda tutma – Hareketlilik ile ortaya koyma – Güdülenme", "Dikkat etme – Genelleme – Ayırt etme – Güdülenme", "Algılama – Tekrarlama – Pekiştirme – Ceza"], "ans": 2, "expl": "Bandura'nın 4 süreci: dikkat etme, akılda tutma, davranışa dönüştürme (hareketlilik) ve güdülenmedir."}, {"id": 55, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Çocuklarda dil gelişiminde doğuştan 3. ayda başlayan, tüm kültürlerde ortak olan ve sağır bebeklerde bile görülen evre hangisidir?", "opts": ["İki kelime evresi", "Babıldama", "Tek kelime evresi", "Semantik evre", "Morfem evresi"], "ans": 1, "expl": "Babıldama evresindeki sesler taklit değildir; sağır bebeklerde de doğuştan eğilim olarak ortaya çıkar."}, {"id": 56, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Sesin duyusal bellekte çok kısa süreliğine yankılanarak tutulmasına ne ad verilir?", "opts": ["İkonik bellek", "Anlamsal bellek", "Ekoik bellek", "Çabalı kodlama", "Kısa süreli bellek"], "ans": 2, "expl": "1 saniyelik görsel kayıt fotoğrafımsı, işitsel kayıt ise 'ekoik bellek'tir."}, {"id": 57, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Çoktan seçmeli testlerde doğru cevabı seçenekler arasından ayırt etmek hangi hatırlama türüne örnektir?", "opts": ["Yeniden öğrenme", "Çabalı kodlama", "Yeniden bütünleştirici hatırlama", "Tanıma", "Recall (Hatırlama)"], "ans": 3, "expl": "Önceden bilinen bir uyarıcının sunulduğunda seçilebilmesi tanımadır."}, {"id": 58, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Yeni öğrenilen bir malzemenin, ESKİ öğrenilen malzemenin hatırlanmasını güçleştirmesi nedir?", "opts": ["İleriye ket vurma (Proactive Interference)", "Geriye ket vurma (Retroactive Interference)", "Bellek izi bozulması", "Anterograd amnezi", "Güdüsel unutma"], "ans": 1, "expl": "Yeni -> Eskiye zarar veriyorsa geriye ket vurma; Eski -> Yeniye zarar veriyorsa ileriye ket vurmadır."}, {"id": 59, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "Kısa süreli belleğin ilişkisiz öğeleri sırasıyla hatırlayabilme kapasitesi (bellek uzamı) ortalama kaç birimdir?", "opts": ["15 ± 5", "3 ± 1", "20 ± 4", "12 ± 2", "7 ± 2"], "ans": 4, "expl": "Kısa süreli bellek uzamı yaklaşık 7 ± 2 birimdir."}, {"id": 60, "cat": "Psikoloji - Öğrenme", "group": "Psikoloji", "q": "H.M. vakasında hipokampus ve medial temporal lob hasarı sonrası yeni anıların uzun süreli belleğe aktarılamaması hangi amnezi türüdür?", "opts": ["Çocukluk Amnezisi", "Güdüsel Unutma", "Anterograd Amnezi", "Retrograd Amnezi", "Prosopagnozi"], "ans": 2, "expl": "İleriye doğru (yeni bilgi kaydedememe) hafıza kaybı anterograd amnezidir."}, {"id": 61, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Fizyolojik bir ihtiyacın karşılanamaması sonucunda ortaya çıkan PSİKOLOJİK eksiklik durumuna ne ad verilir?", "opts": ["Dürtü", "İçgüdü", "Özendirici", "Gereksinim", "Homeostazis"], "ans": 0, "expl": "Biyolojik eksiklik 'gereksinim', bunun psikolojik yansıması ise 'dürtü'dür."}, {"id": 62, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Ders notlarındaki sınıflandırmaya göre açlık ve tokluk merkezlerinin bulunduğu beyin bölgesi ve eşleşmesi aşağıdakilerden hangisidir?", "opts": ["Talamus: Ön ve arka çekirdekler", "Hipotalamus: Lateral ve Ventromedial çekirdekler", "Beyincik: İç ve dış çekirdekler", "Amigdala: Sağ ve sol merkezler", "Pons: Üst ve alt merkezler"], "ans": 1, "expl": "Notlara göre her iki merkez de hipotalamusta yer alır (lateral ve ventromedial hipotalamus)."}, {"id": 63, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Hem kadında hem erkekte cinsel dürtü üzerinde en güçlü biyolojik etken olan hormon aşağıdakilerden hangisidir?", "opts": ["Kortizol", "Oksitosin", "Melatonin", "Adrenalin", "Testosteron"], "ans": 4, "expl": "Testosteron her iki cinsiyette de cinsel dürtüyü en çok etkileyen hormondur."}, {"id": 64, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Beynin 'ödül merkezi' olarak bilinen, lezzetli yiyecekler ve bağımlılık yapıcı maddelerle aktive olan nöral yolak hangisidir?", "opts": ["Vestibüler Sistem", "Optik Kiyazma", "Somatik Sistem", "Mezolimbik Dopamin Sistemi", "Retiküler Formasyon"], "ans": 3, "expl": "Mezolimbik dopamin sistemi ödül, haz ve yönelme güdüsünü kontrol eder."}, {"id": 65, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Harlow & Harlow (1969) deneyinde yavru maymunların yemek veren tel anne yerine yumuşak havlu anneyi tercih etmesi neyi kanıtlamıştır?", "opts": ["Temas etme ihtiyacının yalnızca yetişkinlikte ortaya çıktığını.", "Şefkat, kucaklanma ve yakınlık gereksiniminin ısınma ve yiyecekten daha temel olduğunu.", "Maymunların soğuk ortamları daha çok tercih ettiğini.", "Yavru maymunların görme duyusunun zayıf olduğunu.", "Yalnızca açlık güdüsünün öğrenmeyi belirlediğini."], "ans": 1, "expl": "Temas konforu ve şefkat ihtiyacı hayatta kalma ve yiyecekten daha temel bulunmuştur."}, {"id": 66, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Schachter'in (1959) yüksek korku grubundaki deneklerin kendisiyle aynı durumda olanlarla beklemeyi tercih ettiğini gösteren deneyi hangi güdüyle ilgilidir?", "opts": ["Kurcalama güdüsü", "Bir arada bulunma güdüsü", "Başarı güdüsü", "Güç kazanma güdüsü", "Saldırganlık güdüsü"], "ans": 1, "expl": "Bilinmeyen durumları yordama ihtiyacı insanlarda bir arada bulunma güdüsünü artırır."}, {"id": 67, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Abraham Maslow'un güdüler hiyerarşisinde en üst basamakta yer alan ve bireyin kendi kapasitesini tam olarak kullanmasını ifade eden güdü hangisidir?", "opts": ["Ait olma ve sevgi", "Değer ihtiyaçları", "Kendini gerçekleştirme", "Fizyolojik ihtiyaçlar", "Güvenlik ihtiyacı"], "ans": 2, "expl": "Hiyerarşinin en üst ve en gelişmiş basamağı kendini gerçekleştirmedir."}, {"id": 68, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Uyarılmışlık düzeyinin performansla ilişkisini açıklayan ve en iyi performansın 'optimal (orta)' uyarılma düzeyinde gerçekleştiğini belirten yasa hangisidir?", "opts": ["Homeostazis İlkesi", "Weber Yasası", "Eşik Değer İlkesi", "Yerkes-Dodson Yasası", "Etki Yasası"], "ans": 3, "expl": "Çok düşük uyarılma (uyuklama) ve çok yüksek uyarılma (yoğun kaygı) performansı düşürür."}, {"id": 69, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Plutchik'in duygu çemberine (1980) göre 'umut + sevinç' birleşimi hangi duyguyu oluşturur?", "opts": ["Hayal kırıklığı", "Saldırganlık", "İyimserlik", "Pişmanlık", "Huşu"], "ans": 2, "expl": "Umut + sevinç = İyimserlik; hayret + üzüntü = Hayal kırıklığıdır."}, {"id": 70, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "'Titrediğim için korkarım' anlayışını savunan ve duygunun fizyolojik değişmelerden SONRA ortaya çıktığını ileri süren duygu kuramı hangisidir?", "opts": ["Schachter Bilişsel Kuramı", "Zajonc Kuramı", "Plutchik Çemberi", "Cannon-Bard Kuramı", "James-Lange Kuramı"], "ans": 4, "expl": "James-Lange'e göre önce bedensel tepki oluşur, bu tepkinin farkındalığı duyguyu yaratır."}, {"id": 71, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Ayıyı görüp korkma ve koşmaya başlama tepkilerinin AYNI ANDA gerçekleştiğini savunan duygu kuramı hangisidir?", "opts": ["Izard Kuramı", "James-Lange Kuramı", "Schachter İki Etmen Kuramı", "Yüz Geri Bildirim Hipotezi", "Cannon-Bard Kuramı"], "ans": 4, "expl": "Cannon-Bard kuramı duygusal ve bedensel tepkilerin eş zamanlı olduğunu öne sürer."}, {"id": 72, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Kalem deneyinde (kalemi dişlerle tutup gülümseme pozisyonu almak) çizgi filmin daha komik bulunması hangi hipotezi destekler?", "opts": ["Poligraf İlkesi", "Yüze İlişkin Geri Bildirim Hipotezi", "İşleve Takılma", "Geriye Ket Vurma", "Bilişsel Ekonomi"], "ans": 1, "expl": "Yüz kaslarından beyne giden geri bildirim ilgili duygunun hissedilmesini güçlendirir."}, {"id": 73, "cat": "Psikoloji - Güdü/Duygu", "group": "Psikoloji", "q": "Poligrafların (yalan makineleri) ölçtüğü fizyolojik tepkiler arasında aşağıdakilerden hangisi YER ALMAZ?", "opts": ["Kan basıncı (bilek)", "EEG dalga frekansı", "Otonom uyarılma", "Solunum (göğüs/mide)", "Galvanik deri tepkisi (terleme)"], "ans": 1, "expl": "Poligraflar kan basıncı, solunum ve galvanik deri tepkisini ölçer; EEG ölçmez ve %49 hata payına sahip olabilir."}, {"id": 74, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Bir kavram düşünüldüğünde akla ilk gelen ve o kavramın 'en iyi örneği' olarak tanımlanan yapıya (ör. kuş için kanarya) ne denir?", "opts": ["Morfem", "Prototip", "Çekirdek", "Fonem", "Algoritma"], "ans": 1, "expl": "Prototip kavramın en iyi/en tipik örneğidir (Eleanor Rosch)."}, {"id": 75, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Her dilin dayandığı, tek başına anlamsız olan evrensel ses birimlerine ne ad verilir?", "opts": ["Fonem", "Semantik", "Morfem", "İmge", "Sentaks"], "ans": 0, "expl": "Fonem en küçük anlamsız ses birimidir; morfem ise en küçük anlamlı birimdir."}, {"id": 76, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Dilbilgisinde sözcüklerin hangi dizilişte bir araya gelerek doğru cümle kuracağını (ör. sıfatın isimden önce gelmesi) belirleyen bileşen hangisidir?", "opts": ["Morfem", "Semantik (Anlambilim)", "Derin yapı", "Sentaks (Söz dizimi)", "Fonem"], "ans": 3, "expl": "Sözcük dizilişi kurallarına sentaks, anlama ilişkin kurallara semantik denir."}, {"id": 77, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Çözümü garanti eden ancak karmaşık işlemler için tasarlanan (örn. 223x546 çarpımı veya sıcaklık dönüşümü) problem çözme stratejisi hangisidir?", "opts": ["İşleve takılma", "Kestirme (Tepeye tırmanma)", "Geriye doğru çalışma", "Deneme-yanılma", "Algoritma"], "ans": 4, "expl": "Algoritmalar adım adım uygulandığında kesin ve garantili çözüm üretir."}, {"id": 78, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Çoktan seçmeli bir testte yanlış seçenekleri eleyerek veya satrançta daha iyi bir konum için taş feda ederek ilerlemek hangi kestirme yöntemdir?", "opts": ["Algoritma", "Deneme-yanılma", "Ara hedefler", "Tepeye tırmanma yöntemi", "Geriye doğru çalışma"], "ans": 3, "expl": "Ders notlarında testte şık eleme ve oyunda taş feda etme tepeye tırmanma örneği olarak verilmiştir."}, {"id": 79, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Bir problemi çözerken geçmiş deneyimlere bağlı kalarak yeni ve farklı bir yaklaşım geliştirememeye (engel oluşturmasına) ne ad verilir?", "opts": ["Görselleştirme", "Iraksak düşünme", "Bilişsel ekonomi", "Zihinsel kurulum (ve işleve takılma)", "Beyin fırtınası"], "ans": 3, "expl": "Zihinsel kurulum benzer problemlerde faydalıdır ama farklı çözüm gerektiren durumlarda engele dönüşür."}, {"id": 80, "cat": "Psikoloji - Düşünce/Dil", "group": "Psikoloji", "q": "Tek bir doğru çözümü olmayan, esnek ve yenilikçi fikirler gerektiren durumlarda kullanılan yaratıcı düşünme biçimi hangisidir?", "opts": ["Deneme-yanılma", "Geriye doğru çalışma", "Algoritmik düşünme", "Iraksak düşünme", "Yakınsak düşünme"], "ans": 3, "expl": "Iraksak (yaratıcı) düşünme çok yönlü, esnek ve yenilikçi çözümler üretmeyi sağlar."}, {"id": 81, "cat": "Sosyoloji - Nüfus", "group": "Sosyoloji", "q": "Dünyada ilk belirgin nüfus artışı hangi tarihsel kırılmayla başlamış ve hangisiyle hız kazanmıştır?", "opts": ["Orta Çağ'da başlamış, Rönesans'ta yavaşlamıştır.", "Bilgi Devrimi ile başlamış, Fransız İhtilali ile hız kazanmıştır.", "Rönesans ile başlamış, Reform ile hız kazanmıştır.", "Tarım Devrimi ile başlamış, Sanayi Devrimi ile hız kazanmıştır.", "Sanayi Devrimi ile başlamış, Fransız İhtilali ile hız kazanmıştır."], "ans": 3, "expl": "Ders notlarına göre ilk belirgin artış Tarım Devrimi, hızlanma ise Sanayi Devrimi iledir."}, {"id": 82, "cat": "Sosyoloji - Nüfus", "group": "Sosyoloji", "q": "Çin, Hindistan, Kenya ve Endonezya gibi ülkelerin uyguladığı nüfus politikası aşağıdakilerden hangisidir?", "opts": ["Nüfus artış hızını azaltmaya yönelik politika", "Kırsal nüfusu artırma politikası", "Sadece dış göçü durdurma politikası", "Nüfusun nitelik ve niceliğini iyileştirme politikası", "Nüfus artış hızını yükseltmeye yönelik politika"], "ans": 0, "expl": "Çocuk/genç nüfusu çok fazla olan bu ülkeler artış hızını azaltıcı politika uygular."}, {"id": 83, "cat": "Sosyoloji - Nüfus", "group": "Sosyoloji", "q": "İsveç, Finlandiya ve Danimarka gibi yaşlılık ve üretici nüfus azalması sorunu yaşayan ülkeler hangi nüfus politikasını uygular?", "opts": ["Nüfus artış hızını azaltmaya yönelik politika", "Sadece tüketim odaklı politika", "Kentleşmeyi yasaklama politikası", "Doğumları sınırlama politikası", "Nüfus artış hızını yükseltmeye yönelik politika"], "ans": 4, "expl": "Nüfusu düşen ve yaşlanan Kuzey Avrupa ülkeleri artış hızını yükseltici politika uygular."}, {"id": 84, "cat": "Sosyoloji - Nüfus", "group": "Sosyoloji", "q": "Türkiye gibi gelişmekte olan ülkelerin genel olarak benimsediği nüfus politikası hangisidir?", "opts": ["Nüfusun nitelik ve niceliğini iyileştirmeye yönelik politika", "Hiçbir politika uygulamama eğilimi", "Nüfusu sıfır büyümede sabitleme politikası", "Sadece yaşlı nüfusu artırma politikası", "Nüfusu hızla azaltma politikası"], "ans": 0, "expl": "Türkiye gibi gelişmekte olan ülkeler nitelik ve niceliği birlikte iyileştirmeyi hedefler."}, {"id": 85, "cat": "Sosyoloji - Hareketlilik", "group": "Sosyoloji", "q": "Bir inşaat işçisinin benzer prestije sahip bir iş olan temizlik işçiliğine geçmesi hangi tür toplumsal hareketliliktir?", "opts": ["Yapısal çöküş", "Yatay hareketlilik", "Kuşaklararası dikey hareketlilik", "Aşağı yönlü dikey hareketlilik", "Dikey hareketlilik"], "ans": 1, "expl": "Benzer prestije sahip bir statüden diğerine geçiş yatay hareketliliktir."}, {"id": 86, "cat": "Sosyoloji - Hareketlilik", "group": "Sosyoloji", "q": "Toplumsal hareketliliğin düşük olduğu (örneğin kast düzeni) toplumlar için aşağıdakilerden hangisi söylenebilir?", "opts": ["Ekonomik sınıflar arasında tamamen eşitlik vardır.", "Bireylerin çoğu atalarının kaderini paylaşır ve bireysel yeteneklerin kullanımı güçleşir.", "Yalnızca dikey hareketlilik görülür.", "Göç politikaları kast sınırlarını hızla ortadan kaldırır.", "Üst sınıflara çıkmak için eşit şans algısı çok yüksektir."], "ans": 1, "expl": "Düşük hareketlilikte statüler doğuştandır ve yeteneklerin kullanılması son derece zordur."}, {"id": 87, "cat": "Sosyoloji - Hareketlilik", "group": "Sosyoloji", "q": "İnsanların bir statüden daha farklı bir prestije ve öneme sahip başka bir statüye geçmesine ne ad verilir?", "opts": ["Kültürel asimilasyon", "Dikey hareketlilik", "Yatay hareketlilik", "Birincil sapma", "Toplumsal statik"], "ans": 1, "expl": "Prestij/önem farkı içeren statü değişimleri dikey hareketliliktir."}, {"id": 88, "cat": "Sosyoloji - Hareketlilik", "group": "Sosyoloji", "q": "Aşağıdakilerden hangisi yukarıya doğru dikey hareketliliği etkileyen faktörler arasında yer alır?", "opts": ["Geleneksel mesleklerin babadan oğula zorunlu geçişi", "Kırsal alana zorunlu dönüş", "İşbölümünün tamamen ortadan kalkması", "Ekonomik gelişmenin yarattığı yeni iş imkanları ve kentlileşme", "Kast sisteminin katılaştırılması"], "ans": 3, "expl": "Göç politikası, yeni iş imkanları, kentlileşme ve aile yapısındaki değişim yukarı dikey hareketliliği artırır."}, {"id": 89, "cat": "Sosyoloji - Suç ve Sapma", "group": "Sosyoloji", "q": "Toplumsal sapma ve suç arasındaki temel fark aşağıdakilerden hangisidir?", "opts": ["Suç, resmi olarak ceza yasasında tanımlanan özel bir sapma türüdür; sapma ise daha geniş ve evrenseldir.", "Suç hiçbir koşulda değişmezken, sapma sadece hukukta yer alır.", "Sapma sadece ceza yasasına aykırı eylemlerdir.", "Sapma her zaman olumsuzdur, suç ise olumlu olabilir.", "Suç yalnızca yüksek sınıflar tarafından işlenir."], "ans": 0, "expl": "Sapma tüm norm ihlallerini kapsar (olumlu/olumsuz olabilir); suç yasalara giren özel bir sapmadır."}, {"id": 90, "cat": "Sosyoloji - Suç ve Sapma", "group": "Sosyoloji", "q": "Orta ya da orta-üstü sınıflar tarafından işlenen suçlar sosyolojide hangi kategoriye girer?", "opts": ["Organize suçlar", "Beyaz yakalı suçları", "Birincil sapmalar", "Mağdurun olmadığı suçlar", "Profesyonel suçlar"], "ans": 1, "expl": "Yüksek statülü/orta-üst sınıf bireylerin işlediği suçlara beyaz yakalı suçları denir."}, {"id": 91, "cat": "Sosyoloji - Suç ve Sapma", "group": "Sosyoloji", "q": "Howard S. Becker'ın öncülerinden olduğu ve sapmayı davranışın kendisiyle değil, diğer insanların o davranışa yüklediği anlamlarla açıklayan kuram hangisidir?", "opts": ["Bilimsel Yönetim", "Üç Hal Yasası", "Çatışmacı Kuram", "Etiketleme Kuramı (Sembolik Etkileşimcilik)", "İşlevselci Kuram"], "ans": 3, "expl": "Etiketleme teorisi sembolik etkileşimci yaklaşımın sapma sosyolojisine en önemli katkısıdır."}, {"id": 92, "cat": "Sosyoloji - Suç ve Sapma", "group": "Sosyoloji", "q": "Lemert'e göre bireyin normları ihlal edip toplumda sapkın görülmesine rağmen henüz bu etiketi kendisinin BENİMSEMEDİĞİ durum hangisidir?", "opts": ["İkincil sapma", "Olumlu sapma", "Birincil sapma", "Anomi", "Beyaz yakalı suçu"], "ans": 2, "expl": "Henüz içselleştirilmemişse birincil sapma; etiket benimsenip içselleştirilmişse ikincil sapmadır."}, {"id": 93, "cat": "Sosyoloji - Suç ve Sapma", "group": "Sosyoloji", "q": "Sosyolojik açıdan suç tipleri arasında aşağıdakilerden hangisi sayılmaz?", "opts": ["Mağdurun olmadığı suçlar", "Organize suçlar", "Bürokratik sapma suçu", "Beyaz yakalı suçları", "Profesyonel suçlar"], "ans": 2, "expl": "Notlarda sayılan 4 suç tipi: profesyonel, organize, beyaz yakalı ve mağdurun olmadığı suçlardır."}, {"id": 94, "cat": "Sosyoloji - Din", "group": "Sosyoloji", "q": "'Din, kalpsiz bir dünyanın kalbidir' diyerek insanın dini inşa ettiğini ve insanların acımasız dünyada dine sığındığını savunan düşünür kimdir?", "opts": ["Karl Marx", "Auguste Comte", "Talcott Parsons", "Émile Durkheim", "Howard Becker"], "ans": 0, "expl": "Marx çatışmacı ve materyalist bakışla dini gerçek dünyanın fantastik bir yansıması olarak görür."}, {"id": 95, "cat": "Sosyoloji - Din", "group": "Sosyoloji", "q": "Dini 'kutsal' ve 'kutsal dışı' ayrımıyla ele alan ve dinin kaynağını toplumun kendisi olarak gören düşünür kimdir?", "opts": ["Émile Durkheim", "Frederick Taylor", "Talcott Parsons", "Karl Marx", "George Ritzer"], "ans": 0, "expl": "Durkheim'a göre din toplumsal bütünleşmenin ve dayanışmanın temel aracıdır."}, {"id": 96, "cat": "Sosyoloji - Din", "group": "Sosyoloji", "q": "Durkheim'ın din sosyolojisine göre dinsel ritüellerin ve sembollerin temel işlevi nedir?", "opts": ["Toplumu bir arada tutmak için gereken dayanışmayı korumak ve güçlendirmek.", "Bireyleri toplumdan tamamen soyutlamak.", "Devletin bürokratik yapısını yıkmak.", "Sınıf çatışmasını hızlandırmak.", "Ekonomik üretimi maksimize etmek."], "ans": 0, "expl": "Durkheim fonksiyonalist yaklaşımla ritüellerin toplumsal dayanışmayı sağladığını belirtir."}, {"id": 97, "cat": "Sosyoloji - Din", "group": "Sosyoloji", "q": "Karl Marx'ın din anlayışı hangi sosyolojik yaklaşım içinde değerlendirilir?", "opts": ["Çatışmacı (Materyalist) yaklaşım", "İşlevselci yaklaşım", "Sembolik etkileşimci yaklaşım", "Bürokratik yaklaşım", "Pozitivist yaklaşım"], "ans": 0, "expl": "Marx'ın din görüşü çatışmacı ve materyalist kuram çerçevesindedir."}, {"id": 98, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "Talcott Parsons'a göre okulların toplumsal sistem içindeki iki temel işlevi (işlevselci kuram) nedir?", "opts": ["Çatışma ve yabancılaşma", "Üretim ve tüketim", "Sosyalleşme ve tahsis (gelecekteki çalışma hayatına hazırlama)", "Etiketleme ve dışlama", "Denetim ve öngörülebilirlik"], "ans": 2, "expl": "Parsons'a göre okullar sosyalleşme ve işgücüne tahsis işlevlerini yerine getirir."}, {"id": 99, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "Eğitimin, egemen sınıfların çıkarlarına hizmet eden değerleri aktararak zenginliği ve yüksek statüyü meşrulaştırdığını savunan yaklaşım hangisidir?", "opts": ["Sembolik Etkileşimci Kuram", "Çatışmacı Kuram", "McDonaldlaşma", "İşlevselci Kuram", "Pozitivizm"], "ans": 1, "expl": "Çatışmacı kuram okulların toplumsal eşitsizliği yeniden ürettiğini ve meşrulaştırdığını savunur."}, {"id": 100, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "Okulda öğretmenin öğrencilere yönelik tanımlamalarının veya etiketlemelerinin öğrenciler tarafından içselleştirilmesini inceleyen yaklaşım hangisidir?", "opts": ["İşlevselci Kuram", "Fonksiyonalizm", "Sembolik Etkileşimci Kuram", "Taylorizm", "Çatışmacı Kuram"], "ans": 2, "expl": "Sembolik etkileşimcilik okul içi etkileşim ve öğretmen etiketlemelerinin benliğe etkisine odaklanır."}, {"id": 101, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "Aşağıdakilerden hangisi eğitimde bürokratikleşmenin özellikleri arasında YER ALMAZ?", "opts": ["Kişisellikten uzaklık ve teknik vasıf esası", "Yazılı kural ve kaideler", "İşbölümü (branşlaşma)", "Otoritenin hiyerarşileşmesi", "Kişisel duygusal bağlara göre istihdam"], "ans": 4, "expl": "Bürokratikleşmede kişisel bağlar değil, teknik vasıf ve kişisellikten uzak yazılı kurallar geçerlidir."}, {"id": 102, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "Siyaset kurumuna ilişkin 'İktidarı kim elinde tutuyor?' ve 'Politikaları kimler belirliyor?' sorularına odaklanan ve devleti bir üstyapı kurumu olarak gören kuram hangisidir?", "opts": ["Pozitivizm", "Sembolik Etkileşimcilik", "Etiketleme Kuramı", "Çatışmacı Kuram (Marx)", "İşlevselci Kuram"], "ans": 3, "expl": "Marx devleti üretim ilişkilerinin belirlediği bir üstyapı kurumu ve sınıf çatışması alanı olarak görür."}, {"id": 103, "cat": "Sosyoloji - Eğitim/Siyaset", "group": "Sosyoloji", "q": "İşlevselci kurama göre devletin temel fonksiyonları arasında aşağıdakilerden hangisi yer alır?", "opts": ["Egemen sınıfın çıkarlarını gizli tutmak.", "Düzeni sağlamak, diğer devletlerle ilişki kurmak ve sistemleri yönlendirmek.", "Kast düzenini korumak.", "Sadece eğitim müfredatını yazmak.", "Bireysel özgürlükleri tamamen kaldırmak."], "ans": 1, "expl": "İşlevselcilere göre devlet toplumsal ihtiyaçların sonucudur ve düzeni sağlar."}, {"id": 104, "cat": "Sosyoloji - Demokrasi", "group": "Sosyoloji", "q": "Günümüzde hakim olan temsili demokrasideki sorunların çözümü için halkın ve sivil toplumun siyasetçilerle ortak sorumluluk paylaşmasını öneren model hangisidir?", "opts": ["Otoriter demokrasi", "Katılımcı demokrasi", "Monarşik yönetim", "Tek parti yönetimi", "Oligarşi"], "ans": 1, "expl": "Notlara göre temsili demokrasinin sorunlarını çözmek için katılımcı demokrasi önerilir."}, {"id": 105, "cat": "Sosyoloji - Demokrasi", "group": "Sosyoloji", "q": "Kelime anlamı itibarıyla 'demokrasi' neyi ifade eder?", "opts": ["Seçkinlerin yönetimi", "Soyluların yönetimi", "Tek kişinin yönetimi", "Halkın (demos) yönetimi (kratos)", "Askeri yönetim"], "ans": 3, "expl": "Demokrasi: demos (halk) + kratos (yönetim) demektir."}, {"id": 106, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "Kişinin kendi grubu dışından biriyle evlenerek gruplar arası işbirliğini güçlendirmeyi ve çatışmaları azaltmayı amaçlayan evlilik biçimi hangisidir?", "opts": ["Exogamie (Dışarıdan evlenme)", "Endogamie (İçeriden evlenme)", "Levirat", "Monogami", "Polijini"], "ans": 0, "expl": "Endogamie grup içi, Exogamie grup dışı evliliktir."}, {"id": 107, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "Birden fazla eşle yapılan evlilik (Poligami) ikiye ayrılır. Bunlar hangileridir?", "opts": ["Endogamie ve Exogamie", "Berder ve Taygeldi", "Monogami ve Endogamie", "Polijini (çok karılılık) ve Poliandri (çok kocalılık)", "Levirat ve Sororat"], "ans": 3, "expl": "Poligami eş sayısına göre polijini ve poliandri olarak ikiye ayrılır."}, {"id": 108, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "Dul kalan bir kadının ölen kocasının erkek kardeşiyle evlenmesi geleneğine ne ad verilir?", "opts": ["Levirat", "Taygeldi", "Exogamie", "Berder", "Sororat"], "ans": 0, "expl": "Dul kadının kocasının erkek kardeşiyle evlenmesi 'Levirat', dul erkeğin karısının kız kardeşiyle evlenmesi 'Sororat'tır."}, {"id": 109, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "İki ailenin çocuklarını karşılıklı olarak değiştirmesi (takas etmesi) yoluyla yapılan evlilik türü hangisidir?", "opts": ["Monogami", "Berder evlilik", "Sororat", "Taygeldi evlilik", "Levirat"], "ans": 1, "expl": "Berder evlilik karşılıklı çocuk değişimine dayanan tercih ölçütlü bir evliliktir."}, {"id": 110, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "Ayrı cinsten çocuklu dulların ve onların çocuklarının karşılıklı evlenmesine ne ad verilir?", "opts": ["Beşik kertmesi", "Sororat", "Berder evlilik", "Levirat", "Taygeldi evlilik"], "ans": 4, "expl": "Çocuklu dulların ve ayrı cinsten çocuklarının evlenmesi taygeldi evliliktir."}, {"id": 111, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "Sanayi öncesi dönemde hem üretim hem tüketim birimi olan ailenin, modern çekirdek ailede ağırlıklı olarak üstlendiği ekonomik rol nedir?", "opts": ["Hukuk mahkemesi", "Tüketim birimi", "Devlet vergi merkezi", "Üretim birimi", "Ordu desteği"], "ans": 1, "expl": "Modern çekirdek ailede ekonomik işlev büyük ölçüde tüketim birimine dönüşmüştür."}, {"id": 112, "cat": "Sosyoloji - Aile/Evlilik", "group": "Sosyoloji", "q": "İnsan neslinin devamlılığını sağlamak ve eşlerin cinsel ilişkilerini yasallaştırmak ailenin hangi işlevidir?", "opts": ["Boş zaman değerlendirme işlevi", "Biyolojik işlev", "Dini işlev", "Toplumsallaştırma işlevi", "Psikolojik doyum işlevi"], "ans": 1, "expl": "Neslin devamı ve meşru cinsel ilişki biyolojik işlevdir."}, {"id": 113, "cat": "Sosyoloji - Taylorizm", "group": "Sosyoloji", "q": "Frederick Taylor'ın Weberyen teoriden etkilenerek geliştirdiği bilimsel yönetim anlayışının temel amacı nedir?", "opts": ["Bireyciliği çatışma pahasına yüceltmek.", "Üretimi sınırlandırarak fiyatları artırmak.", "Babadan kalma geleneksel yönetim yöntemlerini korumak.", "Zaman ve yöntem araştırmasıyla bir işi yapmanın 'en iyi tek yolunu' bulmak.", "İşçilere tamamen sınırsız serbest zaman tanımak."], "ans": 3, "expl": "Taylor zaman/yöntem araştırmasıyla maksimum verim ve 'en iyi tek yolu' hedefler."}, {"id": 114, "cat": "Sosyoloji - Taylorizm", "group": "Sosyoloji", "q": "Aşağıdakilerden hangisi Taylor'ın bilimsel yönetim anlayışının temel karakteristiklerinden biri DEĞİLDİR?", "opts": ["Babadan kalma yönetim yerine bilimsel yönetim", "Maksimum üretim", "Çatışma değil uyum", "Sınırlı üretim", "Bireycilik değil işbirliği"], "ans": 3, "expl": "Taylor sınırlı üretim yerine maksimum üretimi savunur."}, {"id": 115, "cat": "Sosyoloji - McDonaldlaşma", "group": "Sosyoloji", "q": "McDonaldlaşma kavramını ortaya atan ve fast-food ilkelerinin eğitim, sağlık ve medyaya yayıldığını savunan sosyolog kimdir?", "opts": ["Talcott Parsons", "George Ritzer", "Auguste Comte", "Karl Marx", "Max Weber"], "ans": 1, "expl": "George Ritzer, Weber'in akılcılık çizgisinin modern uzantısı olarak McDonaldlaşmayı tanımlamıştır."}, {"id": 116, "cat": "Sosyoloji - McDonaldlaşma", "group": "Sosyoloji", "q": "McDonaldlaşmada niteliğin yerine niceliğin (porsiyon gramajı, süre, puan, sıralama) öne çıkması hangi boyutu ifade eder?", "opts": ["Denetim", "Öngörülebilirlik", "Akılcılığın akıldışılığı", "Hesaplanabilirlik", "Verimlilik"], "ans": 3, "expl": "Sayısal ve ölçülebilir öğelerin öne çıkması hesaplanabilirliktir."}, {"id": 117, "cat": "Sosyoloji - McDonaldlaşma", "group": "Sosyoloji", "q": "Bir ürün veya hizmetin mekân ve zaman fark etmeksizin her yerde aynı kalması ve sürprizlerin azaltılması McDonaldlaşmanın hangi ilkesidir?", "opts": ["Denetim", "Hesaplanabilirlik", "Verimlilik", "Dikey hareketlilik", "Öngörülebilirlik"], "ans": 4, "expl": "Mekan/zaman fark etmeksizin standartlık öngörülebilirliktir."}, {"id": 118, "cat": "Sosyoloji - McDonaldlaşma", "group": "Sosyoloji", "q": "Aşırı standartlaşmanın insanlıktan uzaklaşma, tekdüzelik ve yaratıcılık kaybı gibi ters etkiler doğurmasına Ritzer ne ad verir?", "opts": ["Verimlilik", "Akılcılığın akıldışılığı (irrasyonelliği)", "İkincil sapma", "Toplumsal dinamik", "Bürokrasi"], "ans": 1, "expl": "Akılcı sistemlerin beklenmedik olumsuz ve insanlıktan uzaklaştırıcı sonuçları irrasyonelliktir."}, {"id": 119, "cat": "Sosyoloji - Comte", "group": "Sosyoloji", "q": "Sosyoloji terimini sistematikleştiren Auguste Comte'a göre kurumlar arası uyumu ve düzeni (aile, din, otorite) inceleyen alan hangisidir?", "opts": ["Katılımcı demokrasi", "Toplumsal statik", "Toplumsal dinamik", "Üç Hal Yasası", "Pozitif hukuk"], "ans": 1, "expl": "Düzen ve kurumlar arası uyum 'toplumsal statik'; tarihsel ilerleme 'toplumsal dinamik'tir."}, {"id": 120, "cat": "Sosyoloji - Comte", "group": "Sosyoloji", "q": "Auguste Comte'un Üç Hal Yasası'na göre insan düşüncesinin geçtiği aşamaların doğru sırası hangisidir?", "opts": ["Teolojik – Metafizik – Pozitif", "Metafizik – Teolojik – Pozitif", "Teolojik – Pozitif – Metafizik", "Pozitif – Metafizik – Teolojik", "Pozitif – Teolojik – Metafizik"], "ans": 0, "expl": "Comte'un Üç Hal Yasası: teolojik (doğaüstü) -> metafizik (soyut) -> pozitif (bilimsel) aşamadır."}];
+const letters = ["A", "B", "C", "D", "E"];
+let currentFilter = "ALL";
+let userAnswers = {};
+
+function renderQuiz() {
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+
+    const filtered = questions.filter(q => currentFilter === "ALL" || q.group === currentFilter);
+    document.getElementById("totalCount").innerText = filtered.length;
+
+    filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const badge = document.createElement("div");
+        badge.className = "q-badge " + (item.group === "Psikoloji" ? "badge-psi" : "badge-soc");
+        badge.innerText = `${item.id}. Soru • ${item.cat}`;
+        card.appendChild(badge);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerText = item.q;
+        card.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        const alreadyAnswered = userAnswers.hasOwnProperty(item.id);
+        const selectedOpt = userAnswers[item.id];
+
+        item.opts.forEach((optText, optIdx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="opt-letter">${letters[optIdx]})</span> <span>${optText}</span>`;
+
+            if (alreadyAnswered) {
+                btn.disabled = true;
+                if (optIdx === item.ans) {
+                    btn.classList.add("correct");
+                } else if (optIdx === selectedOpt && optIdx !== item.ans) {
+                    btn.classList.add("wrong");
+                }
+            } else {
+                btn.onclick = () => {
+                    userAnswers[item.id] = optIdx;
+                    renderQuiz();
+                };
+            }
+            optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        if (alreadyAnswered) {
+            const expl = document.createElement("div");
+            expl.className = "expl-box";
+            expl.innerHTML = `<strong>Açıklama (${letters[item.ans]}):</strong> ${item.expl}`;
+            card.appendChild(expl);
+        }
+
+        container.appendChild(card);
+    });
+
+    updateStats();
+}
+
+function updateStats() {
+    const filtered = questions.filter(q => currentFilter === "ALL" || q.group === currentFilter);
+    let correct = 0, wrong = 0, answered = 0;
+    filtered.forEach(item => {
+        if (userAnswers.hasOwnProperty(item.id)) {
+            answered++;
+            if (userAnswers[item.id] === item.ans) correct++;
+            else wrong++;
+        }
+    });
+    document.getElementById("correctCount").innerText = correct;
+    document.getElementById("wrongCount").innerText = wrong;
+    document.getElementById("answeredCount").innerText = answered;
+}
+
+function filterQuestions(group, btn) {
+    currentFilter = group;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderQuiz();
+}
+
+function resetQuiz() {
+    userAnswers = {};
+    renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
